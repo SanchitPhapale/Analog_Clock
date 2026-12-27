@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Analog Clock</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    font-family: Arial, sans-serif;
+}
+
+/* Clock Circle */
+.clock {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    position: relative;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    border: 4px solid rgba(255,255,255,0.2);
+}
+
+/* Center Dot */
+.center {
+    width: 12px;
+    height: 12px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* Hands Common */
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    transform: translateX(-50%) rotate(0deg);
+    border-radius: 10px;
+}
+
+/* Hour Hand */
+.hour {
+    width: 6px;
+    height: 70px;
+    background: white;
+}
+
+/* Minute Hand */
+.minute {
+    width: 4px;
+    height: 100px;
+    background: #ddd;
+}
+
+/* Second Hand */
+.second {
+    width: 2px;
+    height: 120px;
+    background: red;
+}
+
+/* Marks */
+.mark {
+    position: absolute;
+    width: 4px;
+    height: 12px;
+    background: white;
+    top: 10px;
+    left: 50%;
+    transform-origin: center 140px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="clock">
+
+    <!-- Marks -->
+    <div id="marks"></div>
+
+    <!-- Hands -->
+    <div class="hand hour" id="hour"></div>
+    <div class="hand minute" id="minute"></div>
+    <div class="hand second" id="second"></div>
+
+    <!-- Center -->
+    <div class="center"></div>
+
+</div>
+
+<script>
+
+// Create 12 marks
+const marksContainer = document.getElementById("marks");
+for (let i = 0; i < 12; i++) {
+    let mark = document.createElement("div");
+    mark.classList.add("mark");
+    mark.style.transform = `rotate(${i * 30}deg)`;
+    marksContainer.appendChild(mark);
+}
+
+// Clock Logic
+function updateClock() {
+    const now = new Date();
+
+    let hours = now.getHours() % 12;
+    let minutes = now.getMinutes();
+    let seconds = now.getSeconds();
+
+    let hourDeg = (hours * 30) + (minutes * 0.5);
+    let minuteDeg = minutes * 6;
+    let secondDeg = seconds * 6;
+
+    document.getElementById("hour").style.transform =
+        `translateX(-50%) rotate(${hourDeg}deg)`;
+
+    document.getElementById("minute").style.transform =
+        `translateX(-50%) rotate(${minuteDeg}deg)`;
+
+    document.getElementById("second").style.transform =
+        `translateX(-50%) rotate(${secondDeg}deg)`;
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+</script>
+
+</body>
+</html>
